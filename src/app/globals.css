@@ -1,26 +1,270 @@
+/* ==============================================================
+   GLOBAL STYLES — AURORA INTELLIGENCE THEME
+   Muhammad Wildan Nabila Portfolio Website
+   Theme: Midnight Black + Royal Purple + Emerald Neon + Gold
+   ============================================================== */
+
 @import "tailwindcss";
 
+/* ==============================================================
+   CSS VARIABLES
+   ============================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Background Colors */
+  --background: #0a0a0f;
+  --surface: #111827;
+  --surface-light: rgba(17, 24, 39, 0.75);
+
+  /* Brand Colors */
+  --primary: #7c3aed;      /* Royal Purple */
+  --secondary: #00ff9c;    /* Emerald Neon */
+  --accent: #22d3ee;       /* Cyan */
+  --gold: #fbbf24;         /* Luxury Gold */
+
+  /* Text Colors */
+  --text: #f8fafc;
+  --muted: #94a3b8;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.15);
+
+  /* Shadows */
+  --shadow-purple: 0 0 40px rgba(124, 58, 237, 0.25);
+  --shadow-green: 0 0 40px rgba(0, 255, 156, 0.15);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ==============================================================
+   BASE STYLES
+   ============================================================== */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.16), transparent 28%),
+    radial-gradient(circle at 90% 10%, rgba(0, 255, 156, 0.08), transparent 22%),
+    radial-gradient(circle at 20% 80%, rgba(34, 211, 238, 0.08), transparent 24%),
+    radial-gradient(circle at 85% 85%, rgba(251, 191, 36, 0.05), transparent 18%),
+    linear-gradient(135deg, #0a0a0f 0%, #111827 100%);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Selection Highlight */
+::selection {
+  background: rgba(124, 58, 237, 0.35);
+  color: #ffffff;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7c3aed, #00ff9c);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #8b5cf6, #00ffb0);
+}
+
+/* ==============================================================
+   LAYOUT UTILITIES
+   ============================================================== */
+.section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 6rem 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 4rem 1.25rem;
+  }
+}
+
+/* ==============================================================
+   GLASSMORPHISM CARD
+   ============================================================== */
+.glass {
+  background: rgba(17, 24, 39, 0.65);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: all 0.35s ease;
+}
+
+.glass:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.45),
+    var(--shadow-purple);
+}
+
+/* ==============================================================
+   GRADIENT TEXT
+   ============================================================== */
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #c4b5fd 35%,
+    #7c3aed 65%,
+    #00ff9c 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==============================================================
+   SECTION TITLE
+   ============================================================== */
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  max-width: 42rem;
+}
+
+/* ==============================================================
+   BUTTONS
+   ============================================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #0a0a0f;
+  background: linear-gradient(90deg, #7c3aed, #00ff9c);
+  box-shadow:
+    0 10px 30px rgba(124, 58, 237, 0.25),
+    0 0 25px rgba(0, 255, 156, 0.12);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 18px 40px rgba(124, 58, 237, 0.35),
+    0 0 35px rgba(0, 255, 156, 0.2);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  border-color: rgba(124, 58, 237, 0.5);
+  background: rgba(124, 58, 237, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ==============================================================
+   BADGES
+   ============================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ==============================================================
+   METRIC CARDS
+   ============================================================== */
+.metric-value {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.metric-label {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ==============================================================
+   LINKS
+   ============================================================== */
+a {
+  transition: all 0.25s ease;
+}
+
+/* ==============================================================
+   IMAGE UTILITIES
+   ============================================================== */
+.image-glow {
+  box-shadow:
+    var(--shadow-purple),
+    var(--shadow-green);
+}
+
+/* ==============================================================
+   TEXT UTILITIES
+   ============================================================== */
+.text-muted {
+  color: var(--muted);
+}
+
+/* ==============================================================
+   OPTIONAL FLOATING ANIMATION
+   ============================================================== */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
 }
